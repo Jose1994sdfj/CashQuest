@@ -7,8 +7,8 @@ export class Analytics {
         
         // Configuration
         this.config = {
-            endpoint: process.env.ANALYTICS_ENDPOINT || 'https://api.example.com/analytics',
-            apiKey: process.env.ANALYTICS_API_KEY || '',
+            endpoint: 'https://api.example.com/analytics',
+            apiKey: '',
             batchSize: 10,
             flushInterval: 30000, // 30 seconds
             maxRetries: 3

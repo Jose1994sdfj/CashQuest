@@ -9,10 +9,10 @@ export class AdManager {
         
         // Ad configuration
         this.config = {
-            bannerAdUnit: process.env.BANNER_AD_UNIT || 'banner-test',
-            interstitialAdUnit: process.env.INTERSTITIAL_AD_UNIT || 'interstitial-test',
-            rewardedAdUnit: process.env.REWARDED_AD_UNIT || 'rewarded-test',
-            testMode: process.env.NODE_ENV !== 'production'
+            bannerAdUnit: 'banner-test',
+            interstitialAdUnit: 'interstitial-test',
+            rewardedAdUnit: 'rewarded-test',
+            testMode: true // Development mode
         };
         
         this.init();
