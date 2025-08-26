@@ -1,0 +1,781 @@
+/* Animations CSS - Visual effects and transitions for Cosmic Defender */
+
+/* Global Animation Variables */
+:root {
+    --animation-fast: 0.2s;
+    --animation-normal: 0.3s;
+    --animation-slow: 0.5s;
+    --animation-very-slow: 1s;
+    --ease-out-back: cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    --ease-in-out-quart: cubic-bezier(0.77, 0, 0.175, 1);
+    --ease-bounce: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+/* Menu Transitions */
+.menu {
+    animation: menuFadeIn var(--animation-normal) ease-out;
+}
+
+.menu.active {
+    animation: menuSlideIn var(--animation-normal) var(--ease-out-back);
+}
+
+.menu-content {
+    animation: menuContentZoom var(--animation-slow) var(--ease-out-back);
+}
+
+@keyframes menuFadeIn {
+    0% {
+        opacity: 0;
+        backdrop-filter: blur(0px);
+    }
+    100% {
+        opacity: 1;
+        backdrop-filter: blur(20px);
+    }
+}
+
+@keyframes menuSlideIn {
+    0% {
+        opacity: 0;
+        transform: translateY(-50px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes menuContentZoom {
+    0% {
+        transform: scale(0.8);
+        opacity: 0;
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* Button Animations */
+.btn-primary,
+.btn-secondary,
+.btn-premium,
+.btn-ad,
+.btn-close {
+    position: relative;
+    overflow: hidden;
+    transition: all var(--animation-normal) var(--ease-in-out-quart);
+}
+
+.btn-primary::before,
+.btn-secondary::before,
+.btn-premium::before,
+.btn-ad::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left var(--animation-slow) ease;
+}
+
+.btn-primary:hover::before,
+.btn-secondary:hover::before,
+.btn-premium:hover::before,
+.btn-ad:hover::before {
+    left: 100%;
+}
+
+.btn-primary:active,
+.btn-secondary:active,
+.btn-premium:active,
+.btn-ad:active,
+.btn-close:active {
+    animation: buttonPress var(--animation-fast) ease;
+}
+
+@keyframes buttonPress {
+    0% { transform: scale(1); }
+    50% { transform: scale(0.95); }
+    100% { transform: scale(1); }
+}
+
+/* Premium Button Special Animation */
+.btn-premium {
+    animation: premiumPulse 3s ease-in-out infinite;
+}
+
+@keyframes premiumPulse {
+    0%, 100% {
+        box-shadow: 0 4px 15px rgba(255, 152, 0, 0.4);
+        transform: scale(1);
+    }
+    50% {
+        box-shadow: 0 6px 25px rgba(255, 152, 0, 0.7);
+        transform: scale(1.02);
+    }
+}
+
+/* Loading Animations */
+.cosmic-loader {
+    animation: cosmicSpin var(--animation-very-slow) linear infinite;
+}
+
+@keyframes cosmicSpin {
+    0% {
+        transform: rotate(0deg);
+        border-top-color: #4fc3f7;
+    }
+    25% {
+        border-top-color: #ff6b6b;
+    }
+    50% {
+        border-top-color: #4caf50;
+    }
+    75% {
+        border-top-color: #ff9800;
+    }
+    100% {
+        transform: rotate(360deg);
+        border-top-color: #4fc3f7;
+    }
+}
+
+.loader p {
+    animation: loadingText 2s ease-in-out infinite;
+}
+
+@keyframes loadingText {
+    0%, 100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    50% {
+        opacity: 0.5;
+        transform: translateY(-5px);
+    }
+}
+
+/* HUD Animations */
+.hud-item {
+    animation: hudSlideIn var(--animation-normal) ease-out;
+    animation-fill-mode: both;
+}
+
+.hud-item:nth-child(1) { animation-delay: 0.1s; }
+.hud-item:nth-child(2) { animation-delay: 0.2s; }
+.hud-item:nth-child(3) { animation-delay: 0.3s; }
+.hud-item:nth-child(4) { animation-delay: 0.4s; }
+
+@keyframes hudSlideIn {
+    0% {
+        opacity: 0;
+        transform: translateX(-30px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Score and Currency Update Animations */
+.hud-item.score-update {
+    animation: scoreFlash var(--animation-fast) ease-in-out;
+}
+
+@keyframes scoreFlash {
+    0%, 100% {
+        transform: scale(1);
+        background: rgba(0, 0, 0, 0.7);
+    }
+    50% {
+        transform: scale(1.1);
+        background: rgba(79, 195, 247, 0.3);
+    }
+}
+
+.currency-gained {
+    animation: currencyGain var(--animation-normal) var(--ease-bounce);
+}
+
+@keyframes currencyGain {
+    0% {
+        transform: scale(1) rotate(0deg);
+    }
+    50% {
+        transform: scale(1.2) rotate(5deg);
+    }
+    100% {
+        transform: scale(1) rotate(0deg);
+    }
+}
+
+/* Wave Indicator Animations */
+#waveIndicator {
+    animation: waveAnnouncement 1s var(--ease-out-back);
+}
+
+@keyframes waveAnnouncement {
+    0% {
+        opacity: 0;
+        transform: translateX(-50%) scale(0.5);
+    }
+    70% {
+        transform: translateX(-50%) scale(1.1);
+    }
+    100% {
+        opacity: 1;
+        transform: translateX(-50%) scale(1);
+    }
+}
+
+/* Power-up Indicator Animations */
+#powerUpIndicator {
+    animation: powerUpActivate var(--animation-normal) var(--ease-bounce);
+}
+
+@keyframes powerUpActivate {
+    0% {
+        opacity: 0;
+        transform: translateX(-50%) translateY(-20px) scale(0.8);
+    }
+    100% {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0) scale(1);
+    }
+}
+
+.power-up-timer-warning {
+    animation: timerWarning 0.5s ease-in-out infinite alternate;
+}
+
+@keyframes timerWarning {
+    0% {
+        color: #ff4081;
+        text-shadow: 0 0 5px #ff4081;
+    }
+    100% {
+        color: #ff6b6b;
+        text-shadow: 0 0 10px #ff6b6b;
+    }
+}
+
+/* Shop Item Animations */
+.shop-item {
+    animation: shopItemSlideIn var(--animation-normal) ease-out;
+    animation-fill-mode: both;
+}
+
+.shop-item:nth-child(1) { animation-delay: 0.1s; }
+.shop-item:nth-child(2) { animation-delay: 0.2s; }
+.shop-item:nth-child(3) { animation-delay: 0.3s; }
+.shop-item:nth-child(4) { animation-delay: 0.4s; }
+.shop-item:nth-child(5) { animation-delay: 0.5s; }
+.shop-item:nth-child(6) { animation-delay: 0.6s; }
+
+@keyframes shopItemSlideIn {
+    0% {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.shop-item-purchase {
+    animation: purchaseSuccess var(--animation-normal) var(--ease-bounce);
+}
+
+@keyframes purchaseSuccess {
+    0% {
+        transform: scale(1);
+        border-color: rgba(255, 255, 255, 0.1);
+    }
+    50% {
+        transform: scale(1.05);
+        border-color: #4caf50;
+        box-shadow: 0 0 20px rgba(76, 175, 80, 0.5);
+    }
+    100% {
+        transform: scale(1);
+        border-color: #4caf50;
+    }
+}
+
+/* Upgrade Item Animations */
+.upgrade-item {
+    animation: upgradeSlideIn var(--animation-normal) ease-out;
+    animation-fill-mode: both;
+}
+
+.upgrade-item:nth-child(odd) {
+    animation-delay: 0.1s;
+}
+
+.upgrade-item:nth-child(even) {
+    animation-delay: 0.2s;
+}
+
+@keyframes upgradeSlideIn {
+    0% {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.upgrade-purchased {
+    animation: upgradeSuccess var(--animation-slow) var(--ease-bounce);
+}
+
+@keyframes upgradeSuccess {
+    0% {
+        transform: scale(1);
+    }
+    30% {
+        transform: scale(1.1);
+        background: rgba(76, 175, 80, 0.3);
+        border-color: #4caf50;
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* Notification Animations */
+.notification {
+    animation: notificationSlideIn var(--animation-normal) var(--ease-out-back);
+}
+
+@keyframes notificationSlideIn {
+    0% {
+        opacity: 0;
+        transform: translateX(100%) scale(0.9);
+    }
+    100% {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+    }
+}
+
+.notification-success {
+    animation: notificationSlideIn var(--animation-normal) var(--ease-out-back),
+               successGlow 2s ease-in-out infinite alternate;
+}
+
+@keyframes successGlow {
+    0% {
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    }
+    100% {
+        box-shadow: 0 10px 30px rgba(76, 175, 80, 0.3);
+    }
+}
+
+.notification-achievement {
+    animation: notificationSlideIn var(--animation-normal) var(--ease-out-back),
+               achievementSparkle 1.5s ease-in-out infinite;
+}
+
+@keyframes achievementSparkle {
+    0%, 100% {
+        background: linear-gradient(45deg, rgba(255, 152, 0, 0.2), rgba(245, 124, 0, 0.1));
+    }
+    50% {
+        background: linear-gradient(45deg, rgba(255, 152, 0, 0.4), rgba(245, 124, 0, 0.3));
+    }
+}
+
+/* Modal Animations */
+.modal {
+    animation: modalBackdropFade var(--animation-normal) ease-out;
+}
+
+.modal-content {
+    animation: modalSlideUp var(--animation-normal) var(--ease-out-back);
+}
+
+@keyframes modalBackdropFade {
+    0% {
+        opacity: 0;
+        backdrop-filter: blur(0px);
+    }
+    100% {
+        opacity: 1;
+        backdrop-filter: blur(5px);
+    }
+}
+
+@keyframes modalSlideUp {
+    0% {
+        opacity: 0;
+        transform: translateY(50px) scale(0.9);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Game Title Animation */
+.game-title {
+    animation: titleGlow 3s ease-in-out infinite alternate;
+}
+
+@keyframes titleGlow {
+    0% {
+        text-shadow: 0 0 20px rgba(79, 195, 247, 0.8);
+    }
+    100% {
+        text-shadow: 0 0 30px rgba(79, 195, 247, 1),
+                     0 0 40px rgba(255, 107, 107, 0.5);
+    }
+}
+
+.cosmic {
+    animation: cosmicShimmer 2s ease-in-out infinite;
+}
+
+.defender {
+    animation: defenderFlare 2.5s ease-in-out infinite;
+}
+
+@keyframes cosmicShimmer {
+    0%, 100% {
+        color: #4fc3f7;
+        text-shadow: 0 0 20px rgba(79, 195, 247, 0.8);
+    }
+    50% {
+        color: #64b5f6;
+        text-shadow: 0 0 25px rgba(100, 181, 246, 1);
+    }
+}
+
+@keyframes defenderFlare {
+    0%, 100% {
+        color: #ff6b6b;
+        text-shadow: 0 0 20px rgba(255, 107, 107, 0.8);
+    }
+    50% {
+        color: #ff8a80;
+        text-shadow: 0 0 25px rgba(255, 138, 128, 1);
+    }
+}
+
+/* Premium Badge Animations */
+.shop-item-badge {
+    animation: badgeFloat 2s ease-in-out infinite;
+}
+
+@keyframes badgeFloat {
+    0%, 100% {
+        transform: translateY(0) rotate(-2deg);
+    }
+    50% {
+        transform: translateY(-3px) rotate(2deg);
+    }
+}
+
+/* Star Field Animation */
+.star-field {
+    animation: starScroll 20s linear infinite;
+}
+
+@keyframes starScroll {
+    0% {
+        transform: translateY(0);
+    }
+    100% {
+        transform: translateY(100vh);
+    }
+}
+
+/* Particle Effects */
+.particle {
+    animation: particleFade var(--animation-very-slow) ease-out forwards;
+}
+
+@keyframes particleFade {
+    0% {
+        opacity: 1;
+        transform: scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform: scale(0.5);
+    }
+}
+
+.explosion-particle {
+    animation: explosionParticle 0.8s ease-out forwards;
+}
+
+@keyframes explosionParticle {
+    0% {
+        opacity: 1;
+        transform: scale(1) rotate(0deg);
+    }
+    100% {
+        opacity: 0;
+        transform: scale(0.3) rotate(180deg);
+    }
+}
+
+/* Coin Collection Animation */
+.coin-collect {
+    animation: coinCollect 0.6s var(--ease-out-back) forwards;
+}
+
+@keyframes coinCollect {
+    0% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+    50% {
+        opacity: 0.8;
+        transform: scale(1.5) translateY(-20px);
+    }
+    100% {
+        opacity: 0;
+        transform: scale(0.5) translateY(-40px);
+    }
+}
+
+/* Gem Collection Animation */
+.gem-collect {
+    animation: gemCollect 0.8s var(--ease-out-back) forwards;
+}
+
+@keyframes gemCollect {
+    0% {
+        opacity: 1;
+        transform: scale(1) translateY(0) rotate(0deg);
+    }
+    50% {
+        opacity: 0.9;
+        transform: scale(2) translateY(-30px) rotate(180deg);
+    }
+    100% {
+        opacity: 0;
+        transform: scale(0.3) translateY(-60px) rotate(360deg);
+    }
+}
+
+/* Enemy Spawn Animation */
+.enemy-spawn {
+    animation: enemySpawn var(--animation-normal) var(--ease-out-back);
+}
+
+@keyframes enemySpawn {
+    0% {
+        opacity: 0;
+        transform: scale(0.5) translateY(-50px);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+/* Player Hit Animation */
+.player-hit {
+    animation: playerHit 0.4s ease-in-out;
+}
+
+@keyframes playerHit {
+    0%, 100% {
+        filter: brightness(1);
+    }
+    25%, 75% {
+        filter: brightness(2) saturate(0);
+    }
+    50% {
+        filter: brightness(0.5) hue-rotate(180deg);
+    }
+}
+
+/* Boss Warning Animation */
+.boss-warning {
+    animation: bossWarning 0.5s ease-in-out infinite alternate;
+}
+
+@keyframes bossWarning {
+    0% {
+        color: #ff4444;
+        text-shadow: 0 0 10px #ff4444;
+        background: rgba(255, 68, 68, 0.1);
+    }
+    100% {
+        color: #ff8888;
+        text-shadow: 0 0 20px #ff8888;
+        background: rgba(255, 136, 136, 0.2);
+    }
+}
+
+/* Tab Switch Animation */
+.tab-btn {
+    transition: all var(--animation-normal) ease;
+}
+
+.tab-btn.active {
+    animation: tabActivate var(--animation-normal) var(--ease-bounce);
+}
+
+@keyframes tabActivate {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.1);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* Error Shake Animation */
+.error-shake {
+    animation: errorShake 0.5s ease-in-out;
+}
+
+@keyframes errorShake {
+    0%, 100% {
+        transform: translateX(0);
+    }
+    10%, 30%, 50%, 70%, 90% {
+        transform: translateX(-5px);
+    }
+    20%, 40%, 60%, 80% {
+        transform: translateX(5px);
+    }
+}
+
+/* Leaderboard Entry Animation */
+.leaderboard-entry {
+    animation: leaderboardSlide var(--animation-normal) ease-out;
+    animation-fill-mode: both;
+}
+
+.leaderboard-entry:nth-child(1) { animation-delay: 0.1s; }
+.leaderboard-entry:nth-child(2) { animation-delay: 0.2s; }
+.leaderboard-entry:nth-child(3) { animation-delay: 0.3s; }
+.leaderboard-entry:nth-child(4) { animation-delay: 0.4s; }
+.leaderboard-entry:nth-child(5) { animation-delay: 0.5s; }
+
+@keyframes leaderboardSlide {
+    0% {
+        opacity: 0;
+        transform: translateX(-30px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Daily Bonus Animation */
+.daily-bonus-content {
+    animation: dailyBonusReveal var(--animation-slow) var(--ease-out-back);
+}
+
+.bonus-icon {
+    animation: bonusIconSpin 2s ease-in-out infinite;
+}
+
+@keyframes dailyBonusReveal {
+    0% {
+        opacity: 0;
+        transform: scale(0.8) rotateY(90deg);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1) rotateY(0deg);
+    }
+}
+
+@keyframes bonusIconSpin {
+    0%, 100% {
+        transform: rotate(0deg) scale(1);
+    }
+    50% {
+        transform: rotate(360deg) scale(1.1);
+    }
+}
+
+/* Responsive Animation Adjustments */
+@media (max-width: 768px) {
+    :root {
+        --animation-fast: 0.15s;
+        --animation-normal: 0.25s;
+        --animation-slow: 0.4s;
+        --animation-very-slow: 0.8s;
+    }
+}
+
+/* Reduced Motion Support */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+    
+    .cosmic-loader {
+        animation: none;
+    }
+    
+    .btn-premium {
+        animation: none;
+    }
+    
+    .game-title {
+        animation: none;
+    }
+}
+
+/* High Performance Mode */
+.performance-mode * {
+    animation: none !important;
+    transition: none !important;
+}
+
+/* Custom Easing Functions */
+.ease-elastic {
+    animation-timing-function: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+.ease-back-in {
+    animation-timing-function: cubic-bezier(0.6, -0.28, 0.735, 0.045);
+}
+
+.ease-back-out {
+    animation-timing-function: cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.ease-back-in-out {
+    animation-timing-function: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+/* Focus Animation for Accessibility */
+*:focus {
+    animation: focusGlow 0.3s ease-in-out;
+}
+
+@keyframes focusGlow {
+    0% {
+        outline-color: transparent;
+        box-shadow: 0 0 0 0 rgba(79, 195, 247, 0.5);
+    }
+    100% {
+        outline-color: #4fc3f7;
+        box-shadow: 0 0 0 3px rgba(79, 195, 247, 0.3);
+    }
+}

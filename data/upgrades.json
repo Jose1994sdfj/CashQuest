@@ -1,0 +1,317 @@
+{
+  "upgrades": [
+    {
+      "id": "damage",
+      "name": "Weapon Damage",
+      "description": "Increase bullet damage to destroy enemies faster",
+      "icon": "⚔️",
+      "maxLevel": 15,
+      "baseCost": 50,
+      "costMultiplier": 1.5,
+      "currencyType": "coins",
+      "category": "combat",
+      "effectPerLevel": 0.2,
+      "effectType": "multiplier"
+    },
+    {
+      "id": "fire_rate",
+      "name": "Fire Rate",
+      "description": "Shoot bullets more frequently",
+      "icon": "🔥",
+      "maxLevel": 12,
+      "baseCost": 75,
+      "costMultiplier": 1.6,
+      "currencyType": "coins",
+      "category": "combat",
+      "effectPerLevel": 1,
+      "effectType": "reduction"
+    },
+    {
+      "id": "speed",
+      "name": "Movement Speed",
+      "description": "Move your ship faster to dodge enemies",
+      "icon": "💨",
+      "maxLevel": 10,
+      "baseCost": 60,
+      "costMultiplier": 1.4,
+      "currencyType": "coins",
+      "category": "movement",
+      "effectPerLevel": 0.5,
+      "effectType": "additive"
+    },
+    {
+      "id": "shield_duration",
+      "name": "Shield Duration",
+      "description": "Shield power-ups last longer",
+      "icon": "🛡️",
+      "maxLevel": 8,
+      "baseCost": 2,
+      "costMultiplier": 2.0,
+      "currencyType": "gems",
+      "category": "defense",
+      "effectPerLevel": 2,
+      "effectType": "additive"
+    },
+    {
+      "id": "health",
+      "name": "Extra Health",
+      "description": "Start each game with additional lives",
+      "icon": "❤️",
+      "maxLevel": 5,
+      "baseCost": 5,
+      "costMultiplier": 3.0,
+      "currencyType": "gems",
+      "category": "defense",
+      "effectPerLevel": 1,
+      "effectType": "additive"
+    },
+    {
+      "id": "coin_magnet",
+      "name": "Coin Magnet",
+      "description": "Attract coins from further away",
+      "icon": "🧲",
+      "maxLevel": 5,
+      "baseCost": 3,
+      "costMultiplier": 1.8,
+      "currencyType": "gems",
+      "category": "economy",
+      "effectPerLevel": 10,
+      "effectType": "additive"
+    },
+    {
+      "id": "score_multiplier",
+      "name": "Score Multiplier",
+      "description": "Earn more points from defeating enemies",
+      "icon": "⭐",
+      "maxLevel": 7,
+      "baseCost": 5,
+      "costMultiplier": 2.2,
+      "currencyType": "gems",
+      "category": "economy",
+      "effectPerLevel": 0.1,
+      "effectType": "multiplier"
+    },
+    {
+      "id": "power_up_duration",
+      "name": "Power-up Duration",
+      "description": "All power-ups last longer",
+      "icon": "⚡",
+      "maxLevel": 6,
+      "baseCost": 4,
+      "costMultiplier": 2.0,
+      "currencyType": "gems",
+      "category": "utility",
+      "effectPerLevel": 3,
+      "effectType": "additive"
+    },
+    {
+      "id": "multi_shot",
+      "name": "Multi-Shot",
+      "description": "Fire additional bullets simultaneously",
+      "icon": "🎯",
+      "maxLevel": 3,
+      "baseCost": 10,
+      "costMultiplier": 4.0,
+      "currencyType": "gems",
+      "category": "combat",
+      "effectPerLevel": 1,
+      "effectType": "additive"
+    },
+    {
+      "id": "piercing_shots",
+      "name": "Piercing Shots",
+      "description": "Bullets can pierce through multiple enemies",
+      "icon": "🏹",
+      "maxLevel": 4,
+      "baseCost": 8,
+      "costMultiplier": 3.0,
+      "currencyType": "gems",
+      "category": "combat",
+      "effectPerLevel": 1,
+      "effectType": "additive"
+    },
+    {
+      "id": "enemy_slow",
+      "name": "Time Dilation",
+      "description": "Enemies move slower, giving you more reaction time",
+      "icon": "🐌",
+      "maxLevel": 5,
+      "baseCost": 6,
+      "costMultiplier": 2.5,
+      "currencyType": "gems",
+      "category": "utility",
+      "effectPerLevel": 0.05,
+      "effectType": "reduction"
+    },
+    {
+      "id": "critical_hit",
+      "name": "Critical Hit Chance",
+      "description": "Chance to deal double damage",
+      "icon": "💥",
+      "maxLevel": 10,
+      "baseCost": 100,
+      "costMultiplier": 1.8,
+      "currencyType": "coins",
+      "category": "combat",
+      "effectPerLevel": 0.02,
+      "effectType": "chance"
+    },
+    {
+      "id": "regeneration",
+      "name": "Health Regeneration",
+      "description": "Slowly regenerate health over time",
+      "icon": "💚",
+      "maxLevel": 3,
+      "baseCost": 15,
+      "costMultiplier": 5.0,
+      "currencyType": "gems",
+      "category": "defense",
+      "effectPerLevel": 1,
+      "effectType": "additive"
+    },
+    {
+      "id": "luck",
+      "name": "Lucky Drop",
+      "description": "Increase chance of rare drops and power-ups",
+      "icon": "🍀",
+      "maxLevel": 8,
+      "baseCost": 120,
+      "costMultiplier": 1.7,
+      "currencyType": "coins",
+      "category": "economy",
+      "effectPerLevel": 0.05,
+      "effectType": "multiplier"
+    },
+    {
+      "id": "starting_power_up",
+      "name": "Starting Power-up",
+      "description": "Begin each game with a random power-up active",
+      "icon": "🌟",
+      "maxLevel": 1,
+      "baseCost": 25,
+      "costMultiplier": 1.0,
+      "currencyType": "gems",
+      "category": "utility",
+      "effectPerLevel": 1,
+      "effectType": "boolean"
+    }
+  ],
+  "categories": [
+    {
+      "id": "combat",
+      "name": "Combat",
+      "description": "Upgrades that improve your offensive capabilities",
+      "icon": "⚔️",
+      "color": "#f44336"
+    },
+    {
+      "id": "defense",
+      "name": "Defense",
+      "description": "Upgrades that help you survive longer",
+      "icon": "🛡️",
+      "color": "#2196f3"
+    },
+    {
+      "id": "movement",
+      "name": "Movement",
+      "description": "Upgrades that improve mobility and maneuverability",
+      "icon": "💨",
+      "color": "#4caf50"
+    },
+    {
+      "id": "economy",
+      "name": "Economy",
+      "description": "Upgrades that increase rewards and earnings",
+      "icon": "💰",
+      "color": "#ff9800"
+    },
+    {
+      "id": "utility",
+      "name": "Utility",
+      "description": "Special upgrades with unique effects",
+      "icon": "🔧",
+      "color": "#9c27b0"
+    }
+  ],
+  "prestige": {
+    "enabled": true,
+    "requirements": {
+      "totalUpgradeValue": 50000,
+      "maxLevelUpgrades": 5
+    },
+    "benefits": {
+      "permanentDamageBoost": 0.5,
+      "permanentSpeedBoost": 0.3,
+      "prestigePointsPerReset": 1,
+      "prestigeShopAccess": true
+    },
+    "prestigeShop": [
+      {
+        "id": "prestige_damage",
+        "name": "Prestige Damage",
+        "description": "Permanent damage increase that persists through resets",
+        "cost": 1,
+        "effectPerLevel": 0.2,
+        "maxLevel": 10
+      },
+      {
+        "id": "prestige_income",
+        "name": "Prestige Income",
+        "description": "Permanent increase to coin and gem earnings",
+        "cost": 2,
+        "effectPerLevel": 0.15,
+        "maxLevel": 8
+      },
+      {
+        "id": "prestige_luck",
+        "name": "Prestige Luck",
+        "description": "Permanent increase to drop rates and rare events",
+        "cost": 3,
+        "effectPerLevel": 0.1,
+        "maxLevel": 5
+      }
+    ]
+  },
+  "achievements": [
+    {
+      "id": "first_upgrade",
+      "name": "First Step",
+      "description": "Purchase your first upgrade",
+      "reward": {
+        "coins": 100
+      }
+    },
+    {
+      "id": "max_upgrade",
+      "name": "Perfectionist",
+      "description": "Max out any upgrade",
+      "reward": {
+        "gems": 5
+      }
+    },
+    {
+      "id": "big_spender",
+      "name": "Big Spender",
+      "description": "Spend 10,000 coins on upgrades",
+      "reward": {
+        "gems": 3
+      }
+    },
+    {
+      "id": "gem_collector",
+      "name": "Gem Collector",
+      "description": "Spend 100 gems on upgrades",
+      "reward": {
+        "coins": 1000
+      }
+    },
+    {
+      "id": "balanced_build",
+      "name": "Balanced Build",
+      "description": "Have at least level 5 in each category",
+      "reward": {
+        "gems": 10
+      }
+    }
+  ]
+}

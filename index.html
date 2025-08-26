@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cosmic Defender - Premium Space Shooter</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/ui.css">
+    <link rel="stylesheet" href="styles/animations.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <meta name="description" content="Defend the cosmos in this thrilling space shooter game with upgrades and premium features">
+</head>
+<body>
+    <div id="gameContainer">
+        <!-- Game Canvas -->
+        <canvas id="gameCanvas" width="800" height="600"></canvas>
+        
+        <!-- UI Overlay -->
+        <div id="uiOverlay">
+            <!-- Top HUD -->
+            <div id="topHUD">
+                <div class="hud-item">
+                    <i class="fas fa-heart"></i>
+                    <span id="lives">3</span>
+                </div>
+                <div class="hud-item">
+                    <i class="fas fa-bullseye"></i>
+                    <span id="score">0</span>
+                </div>
+                <div class="hud-item premium">
+                    <i class="fas fa-coins"></i>
+                    <span id="coins">0</span>
+                </div>
+                <div class="hud-item premium">
+                    <i class="fas fa-gem"></i>
+                    <span id="gems">0</span>
+                </div>
+            </div>
+
+            <!-- Game Menus -->
+            <div id="startMenu" class="menu active">
+                <div class="menu-content">
+                    <h1 class="game-title">
+                        <span class="cosmic">COSMIC</span>
+                        <span class="defender">DEFENDER</span>
+                    </h1>
+                    <div class="menu-buttons">
+                        <button id="playBtn" class="btn-primary">
+                            <i class="fas fa-play"></i> PLAY
+                        </button>
+                        <button id="shopBtn" class="btn-secondary">
+                            <i class="fas fa-shopping-cart"></i> SHOP
+                        </button>
+                        <button id="upgradesBtn" class="btn-secondary">
+                            <i class="fas fa-cog"></i> UPGRADES
+                        </button>
+                        <button id="leaderboardBtn" class="btn-secondary">
+                            <i class="fas fa-trophy"></i> LEADERBOARD
+                        </button>
+                    </div>
+                    <div class="premium-offer">
+                        <button id="premiumBtn" class="btn-premium">
+                            <i class="fas fa-crown"></i> GET PREMIUM - $4.99
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="gameOverMenu" class="menu">
+                <div class="menu-content">
+                    <h2>GAME OVER</h2>
+                    <div class="stats">
+                        <div class="stat-item">
+                            <span>Final Score:</span>
+                            <span id="finalScore">0</span>
+                        </div>
+                        <div class="stat-item">
+                            <span>Coins Earned:</span>
+                            <span id="coinsEarned">0</span>
+                        </div>
+                        <div class="stat-item premium">
+                            <span>Gems Earned:</span>
+                            <span id="gemsEarned">0</span>
+                        </div>
+                    </div>
+                    <div class="menu-buttons">
+                        <button id="playAgainBtn" class="btn-primary">
+                            <i class="fas fa-redo"></i> PLAY AGAIN
+                        </button>
+                        <button id="watchAdBtn" class="btn-ad">
+                            <i class="fas fa-video"></i> WATCH AD FOR BONUS
+                        </button>
+                        <button id="backToMenuBtn" class="btn-secondary">
+                            <i class="fas fa-home"></i> MAIN MENU
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="shopMenu" class="menu">
+                <div class="menu-content">
+                    <h2>SHOP</h2>
+                    <div class="shop-tabs">
+                        <button class="tab-btn active" data-tab="powerups">POWER-UPS</button>
+                        <button class="tab-btn" data-tab="cosmetics">COSMETICS</button>
+                        <button class="tab-btn" data-tab="premium">PREMIUM</button>
+                    </div>
+                    <div id="shopItems" class="shop-items"></div>
+                    <button id="closeShopBtn" class="btn-close">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div id="upgradesMenu" class="menu">
+                <div class="menu-content">
+                    <h2>UPGRADES</h2>
+                    <div id="upgradeItems" class="upgrade-items"></div>
+                    <button id="closeUpgradesBtn" class="btn-close">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div id="pauseMenu" class="menu">
+                <div class="menu-content">
+                    <h2>PAUSED</h2>
+                    <div class="menu-buttons">
+                        <button id="resumeBtn" class="btn-primary">
+                            <i class="fas fa-play"></i> RESUME
+                        </button>
+                        <button id="restartBtn" class="btn-secondary">
+                            <i class="fas fa-redo"></i> RESTART
+                        </button>
+                        <button id="quitBtn" class="btn-secondary">
+                            <i class="fas fa-home"></i> QUIT
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- In-Game UI -->
+            <div id="gameUI">
+                <button id="pauseBtn" class="control-btn">
+                    <i class="fas fa-pause"></i>
+                </button>
+                <div id="waveIndicator">
+                    Wave: <span id="waveNumber">1</span>
+                </div>
+                <div id="powerUpIndicator" class="hidden">
+                    <i class="fas fa-bolt"></i>
+                    <span id="powerUpTimer">10</span>
+                </div>
+            </div>
+
+            <!-- Notifications -->
+            <div id="notifications"></div>
+        </div>
+
+        <!-- Loading Screen -->
+        <div id="loadingScreen">
+            <div class="loader">
+                <div class="cosmic-loader"></div>
+                <p>Loading Cosmic Defender...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Ad Placeholder -->
+    <div id="adContainer" class="hidden"></div>
+
+    <script type="module" src="main.js"></script>
+</body>
+</html>

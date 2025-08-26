@@ -1,0 +1,169 @@
+{
+  "game": {
+    "playerSpeed": 5,
+    "bulletSpeed": 8,
+    "enemySpeed": 2,
+    "spawnRate": 60,
+    "coinDropRate": 0.3,
+    "gemDropRate": 0.05,
+    "powerUpDropRate": 0.02,
+    "maxEnemiesOnScreen": 15,
+    "waveEnemyMultiplier": 1.2,
+    "difficultyIncrease": 0.1,
+    "startingLives": 3,
+    "invincibilityDuration": 120,
+    "powerUpDuration": 600
+  },
+  "scoring": {
+    "basicEnemyPoints": 10,
+    "fastEnemyPoints": 20,
+    "tankEnemyPoints": 50,
+    "bossEnemyPoints": 200,
+    "waveCompletionBonus": 100,
+    "perfectWaveMultiplier": 2.0,
+    "comboMultiplier": 0.1,
+    "maxComboMultiplier": 3.0
+  },
+  "currency": {
+    "coinBaseValue": 1,
+    "gemBaseValue": 10,
+    "coinMultiplierIncrement": 0.1,
+    "gemMultiplierIncrement": 0.05,
+    "maxCoinMultiplier": 5.0,
+    "maxGemMultiplier": 3.0,
+    "dailyBonusCoins": 50,
+    "dailyBonusGems": 1,
+    "adRewardCoins": 50,
+    "adRewardGems": 1
+  },
+  "monetization": {
+    "adCooldown": 300000,
+    "premiumPrice": 4.99,
+    "premiumBenefits": {
+      "coinMultiplier": 2.0,
+      "gemMultiplier": 2.0,
+      "startingLives": 4,
+      "adFree": true,
+      "exclusiveSkins": true,
+      "advancedStats": true
+    },
+    "coinPackages": [
+      {
+        "id": "coin_pack_1",
+        "coins": 500,
+        "price": 0.99,
+        "bonus": 0
+      },
+      {
+        "id": "coin_pack_2",
+        "coins": 1200,
+        "price": 1.99,
+        "bonus": 200
+      },
+      {
+        "id": "coin_pack_3",
+        "coins": 3000,
+        "price": 3.99,
+        "bonus": 1000
+      },
+      {
+        "id": "coin_pack_4",
+        "coins": 8000,
+        "price": 7.99,
+        "bonus": 3000
+      }
+    ],
+    "gemPackages": [
+      {
+        "id": "gem_pack_1",
+        "gems": 10,
+        "price": 1.99,
+        "bonus": 0
+      },
+      {
+        "id": "gem_pack_2",
+        "gems": 25,
+        "price": 3.99,
+        "bonus": 5
+      },
+      {
+        "id": "gem_pack_3",
+        "gems": 60,
+        "price": 7.99,
+        "bonus": 20
+      },
+      {
+        "id": "gem_pack_4",
+        "gems": 150,
+        "price": 15.99,
+        "bonus": 50
+      }
+    ]
+  },
+  "ui": {
+    "animationDuration": 300,
+    "notificationDuration": 5000,
+    "tooltipDelay": 500,
+    "menuTransitionSpeed": 0.3,
+    "buttonClickFeedback": true,
+    "hapticFeedback": true,
+    "particleEffects": true,
+    "screenShake": true
+  },
+  "audio": {
+    "masterVolume": 0.7,
+    "soundVolume": 0.8,
+    "musicVolume": 0.5,
+    "soundEnabled": true,
+    "musicEnabled": true,
+    "positionalAudio": false,
+    "audioCompression": true
+  },
+  "graphics": {
+    "quality": "high",
+    "particleCount": 100,
+    "enableShaders": true,
+    "enablePostProcessing": true,
+    "targetFPS": 60,
+    "adaptiveQuality": true,
+    "lowPowerMode": false
+  },
+  "performance": {
+    "maxParticles": 200,
+    "maxTrailLength": 10,
+    "cullingDistance": 100,
+    "batchRendering": true,
+    "objectPooling": true,
+    "gcOptimization": true
+  },
+  "analytics": {
+    "enabled": true,
+    "batchSize": 10,
+    "flushInterval": 30000,
+    "trackPerformance": true,
+    "trackErrors": true,
+    "trackEngagement": true
+  },
+  "ads": {
+    "enabled": true,
+    "bannerFrequency": 300000,
+    "interstitialFrequency": 180000,
+    "rewardedCooldown": 30000,
+    "maxAdsPerSession": 10,
+    "testMode": false
+  },
+  "social": {
+    "shareEnabled": true,
+    "leaderboardEnabled": true,
+    "achievementsEnabled": true,
+    "friendsEnabled": false,
+    "chatEnabled": false
+  },
+  "version": {
+    "major": 1,
+    "minor": 0,
+    "patch": 0,
+    "build": "001",
+    "releaseDate": "2025-08-26"
+  }
+}
