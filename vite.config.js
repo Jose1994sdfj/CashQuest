@@ -6,7 +6,8 @@ export default defineConfig({
   server: {
     host: '0.0.0.0',
     port: 5000,
-    open: false
+    open: false,
+    allowedHosts: ['c9d040a8-fad9-4cca-90e9-18f47f744d5b-00-1p75crxab5nh1.kirk.replit.dev']
   },
   build: {
     outDir: 'dist',
